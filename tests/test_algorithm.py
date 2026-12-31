@@ -118,3 +118,18 @@ def test_lebensdauer_n2_von_hand():
     lam, nu = Q.qsd(b, d)
     assert 1 / lam == pytest.approx((2 + math.sqrt(2)) / 2, abs=1e-12)
     assert Q.lifetime_from_sums(b, d, nu) == pytest.approx((2 + math.sqrt(2)) / 2, abs=1e-12)
+
+
+@pytest.mark.parametrize("r0", [1.1, 1.2, 1.5, 2.0, 3.0, 5.0, 10.0])
+def test_vorfaktor_c_gleicht_der_lyapunov_formel_von_gast_und_van_houdt(r0):
+    """README (Literatur): deren Satz 3.1 in einer Dimension, V = −A⁻¹ · B · W / 2 mit 2 A W + Q = 0, gibt denselben Vorfaktor. A, B aus der Drift per Differenzenquotient, Q = Summe der Raten.
+    Die Voraussetzung „ein Ruhepunkt, von überall angezogen“ verletzt das SIS: auch x = 0 ist ein Ruhepunkt."""
+    m = M.sis(r0)
+    xs = M.fixpunkt(m)
+    h = 1e-4
+    a = (M.drift(m, xs + h) - M.drift(m, xs - h)) / (2 * h)
+    b = (M.drift(m, xs + h) - 2 * M.drift(m, xs) + M.drift(m, xs - h)) / h**2
+    q = r0 * xs * (1 - xs) + xs
+    w = -q / (2 * a)
+    assert -(b * w / 2) / a == pytest.approx(Nh.c_koeff(r0), rel=1e-5)
+    assert M.drift(m, 0.0) == 0.0 and M.drift(m, xs) == pytest.approx(0.0, abs=1e-12)

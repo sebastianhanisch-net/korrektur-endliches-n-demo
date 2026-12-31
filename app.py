@@ -256,8 +256,10 @@ $$\text{Lauf-Schritte insgesamt} = \frac{z^2 \cdot 2 V \tau \Lambda}{g^2}.$$
 **Handbeispiel.** $N = 2$, $R_0 = 2$: Zustände 1 und 2, Raten $b_1 = 1$, $d_1 = 1$, $d_2 = 2$. $\lambda_1$ löst $\lambda^2 - 4\lambda + 2 = 0$, also $\lambda_1 = 2 - \sqrt 2$; die QSD ist
 $\nu_2/\nu_1 = 1/\sqrt 2$, und $E[x] = (\tfrac12 + \tfrac{1}{\sqrt 2})/(1 + \tfrac{1}{\sqrt 2}) = \sqrt 2 / 2 \approx 0{,}707$, **über** $x^* = 0{,}5$: bei sehr kleinem $N$ liegt der Mittelwert auf der anderen Seite.
 
-**Literatur.** Verfeinerte Mittelfeld-Näherungen mit Korrekturtermen in $1/N$ sind Thema der Literatur zum Mittelfeld-Grenzwert (u. a. Arbeiten von Gast und Van Houdt);
-Autoren, Jahr und Fundstelle sind hier nicht aus der Quelle geprüft. Die Rechnung dieser Demo ist eine eigene Rechnung.
+**Literatur.** N. Gast, B. Van Houdt: [*A Refined Mean Field Approximation*](https://inria.hal.science/hal-01622054), Proceedings of the ACM on Measurement and Analysis of Computing Systems 1(2), Artikel 33 (2017).
+Ihr Satz 3.1 gibt den Vorfaktor von $1/N$ aus Ableitungen der Drift und einer Lyapunov-Gleichung an; in einer Dimension und ohne $N$-abhängige Drift ergibt das die Formel für $c$ oben.
+**Das SIS deckt der Satz aber nicht ab:** er verlangt einen einzigen Ruhepunkt, auf den alle Anfangswerte exponentiell zulaufen (das SIS hat daneben $x = 0$), und spricht über die stationäre Verteilung (beim SIS liegt sie ganz auf 0), nicht über die quasistationäre.
+Dass $c$ hier für großes $N$ trotzdem passt, ist an der exakten Verteilung gerechnet, nicht aus dem Satz abgeleitet. Die Momentenrechnung dieser Demo ist eine eigene Rechnung.
         """
     )
 
