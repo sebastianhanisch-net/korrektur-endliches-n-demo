@@ -153,6 +153,19 @@ def test_voreinstellung_ueber_20_zufalls_seeds(zwanzig_seeds):
     assert z1.mean() == pytest.approx(erwartet, abs=0.15)
 
 
+def test_erste_ordnung_bei_den_seeds_21_bis_120():
+    """Gleiche Einstellungen, Zufalls-Seeds 21 bis 120: die 1. Ordnung ist in 23 von 100 Seeds aufgelöst (|z| ≥ 3), also deutlich öfter als bei den Seeds 1 bis 20."""
+    z1 = np.array([ev.analyse_kosten(ev.Settings(sim_seed=s)).z1 for s in range(21, 121)])
+    assert int(np.sum(np.abs(z1) >= C.Z_AUFGELOEST)) == 23
+    assert "Zufalls-Seeds 1 bis 20: **1 von 20**, Zufalls-Seeds 21 bis 120: **23 von 100**" in README
+
+
+def test_antwortabsatz_der_readme_nennt_die_grenze_bei_r0_1_1():
+    """R0 = 1,1: auf dem 17-N-Raster mehr als die Hälfte der Lücke dauerhaft ab N = 480, das sind rund 2,1·N*."""
+    assert ev.eingefroren()["ab"]["1.1"]["k50"] == 480 and round(480 / Nh.n_stern(1.1), 1) == 2.1
+    assert "bei R0 = 1,1 auf dem Raster ab N = 480, etwa 2,1 · N*" in README
+
+
 def test_voreinstellung_bei_zufalls_seed_4711():
     """Zufalls-Seed 4711 (Voreinstellung der App): z gegen x* −22,3, gegen x* + c/N −0,7, gegen exakt +1,3."""
     k = ev.analyse_kosten(ev.Settings())

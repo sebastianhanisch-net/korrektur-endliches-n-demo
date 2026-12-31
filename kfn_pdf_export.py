@@ -33,7 +33,7 @@ def build_pdf(settings: ev.Settings, luecke: ev.Luecke, gelost: ev.Gelost, vorze
     pdf.cell(0, 9, _s("Die bessere Gleichung: 1/N-Korrektur"), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 9.5)
     pdf.multi_cell(0, 4.8, _s(f"R0 = {ev.r0_text(settings.r0)}, N = {settings.n}. Zeitstetiges SIS (erfundene Betriebe im Verbund), Mittelwert der noch laufenden Epidemien "
-                              "(quasistationaer, bedingt auf Ueberleben). Alles simuliert oder exakt gerechnet, keine Aussage ueber reale Seuchen."), new_x="LMARGIN", new_y="NEXT")
+                              "(quasistationär, bedingt auf Überleben). Alles simuliert oder exakt gerechnet, keine Aussage über reale Seuchen."), new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
     _absatz(pdf, "Experiment 1: Wie weit liegt die Gleichung daneben?", ev.verdict_luecke(luecke)[1])
     pdf.set_font("Helvetica", "B", 8.5)

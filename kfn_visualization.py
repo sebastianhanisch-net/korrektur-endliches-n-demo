@@ -35,14 +35,22 @@ def _pos(werte, boden=1e-16):
     return [max(abs(w), boden) for w in werte]
 
 
+def _fehler(z):
+    """Fehler der Gleichung, der 1. und der 2. Ordnung einer Zelle."""
+    erste = z.xs + Nh.c_koeff(z.r0) / z.n
+    return z.luecke, z.mittel - erste, z.mittel - (erste + Nh.d_koeff(z.r0) / z.n**2)
+
+
 def build_reihe(G):
-    """Fehler der Gleichung und der beiden Näherungen gegen N, doppelt logarithmisch; Marken N* und 2·N*."""
+    """Fehler der Gleichung und der beiden Näherungen gegen N, doppelt logarithmisch; Marken N* und 2·N*, Rauten beim gewählten N."""
     ns = [z.n for z in G.zellen]
     fig = go.Figure()
-    for name, farbe, werte in (("Gleichung (0. Ordnung)", C.COLOR_GLEICHUNG, [z.luecke for z in G.zellen]),
-                               ("1. Ordnung", C.COLOR_ERSTE, [z.mittel - (z.xs + Nh.c_koeff(G.r0) / z.n) for z in G.zellen]),
-                               ("2. Ordnung", C.COLOR_ZWEITE, [z.mittel - (z.xs + Nh.c_koeff(G.r0) / z.n + Nh.d_koeff(G.r0) / z.n**2) for z in G.zellen])):
+    reihen = list(zip(*(_fehler(z) for z in G.zellen)))
+    farben = (C.COLOR_GLEICHUNG, C.COLOR_ERSTE, C.COLOR_ZWEITE)
+    for name, farbe, werte in zip(("Gleichung (0. Ordnung)", "1. Ordnung", "2. Ordnung"), farben, reihen):
         fig.add_trace(go.Scatter(x=ns, y=_pos(werte), mode="lines+markers", line=dict(color=farbe, width=2.5), name=name, hovertemplate="N = %{x}: Fehler %{y:.2e}<extra></extra>"))
+    fig.add_trace(go.Scatter(x=[G.n] * 3, y=_pos(_fehler(G.aktuell)), mode="markers", marker=dict(color=list(farben), size=12, symbol="diamond", line=dict(color="#222222", width=1)),
+                             name=f"gewähltes N = {G.n}", hovertemplate="N = %{x}: Fehler %{y:.2e}<extra></extra>"))
     for wert, name in ((G.n_stern, "N*"), (2 * G.n_stern, "2·N*")):
         if C.RASTER_N[0] <= wert <= C.RASTER_N[-1]:
             fig.add_vline(x=wert, line=dict(color="rgba(120,120,120,0.8)", dash="dot"), annotation_text=name, annotation_position="top")

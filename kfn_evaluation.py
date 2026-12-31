@@ -250,7 +250,7 @@ def zaehlzeile() -> str:
     zz = eingefroren()["zaehlungen"]
     a, b = zz["119"], zz["105"]
     return (f"Auf dem festen Raster (7 Werte von R0 × 17 Werte von N = 119 Zellen) liegt k1 in {a['k1_neg']} Zellen unter 0 (alle bei N/N* ≤ {zahl(eingefroren()['k1_neg_max_r_raster'], 2)}; "
-            f"auf allen ganzen N bis {zahl(eingefroren()['fein']['k1_neg_max_r'], 2)}), k2 in {a['k2_neg']} Zellen (davon {b['k2_neg']} bis N = 640, dem Live-Bereich: 105 Zellen).")
+            f"auf allen ganzen N dieser sieben R0 bis {zahl(eingefroren()['fein']['k1_neg_max_r'], 2)}), k2 in {a['k2_neg']} Zellen (davon {b['k2_neg']} bis N = 640, dem Live-Bereich: 105 Zellen).")
 
 
 # ---- Experiment 3: das Vorzeichen ---------------------------------------------------------------------------------------------------------------

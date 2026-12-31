@@ -11,6 +11,7 @@ import kfn_modelle as M
 import kfn_naeherung as Nh
 import kfn_qsd as Q
 import kfn_sim as S
+from kfn_visualization import build_reihe
 
 
 def test_n1_hat_nur_einen_zustand():
@@ -84,6 +85,17 @@ def test_luecke_null_gibt_unbegrenzte_schrittzahl():
     import kfn_kosten as Ko
     assert Ko.schritte_aus_luecke(2.0, 80, 0.0) == float("inf")
     assert ev.gross(float("inf")) == "unbegrenzt viele"
+
+
+@pytest.mark.parametrize("n", [2, 37, 80, 640])
+def test_experiment_2_markiert_das_gewaehlte_n(n):
+    """Die Regler-Hilfe zu N sagt zu, dass Experiment 2 das gewählte N markiert, auch wenn es nicht auf dem Raster liegt (2, 37)."""
+    G = ev.analyse_gelost(ev.Settings(n=n))
+    marken = [t for t in build_reihe(G).data if t.name == f"gewähltes N = {n}"]
+    assert len(marken) == 1 and list(marken[0].x) == [n, n, n]
+    z = G.aktuell
+    erste = z.mittel - (z.xs + Nh.c_koeff(G.r0) / n)
+    assert marken[0].y[0] == pytest.approx(abs(z.luecke)) and marken[0].y[1] == pytest.approx(abs(erste), abs=1e-15)
 
 
 def test_formatierung_kleiner_und_grosser_zahlen():

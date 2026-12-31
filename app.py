@@ -53,7 +53,7 @@ with st.container(key="kopf"):
 st.markdown(
     """
 Das **Mittelfeld** ist eine **Gleichung für den Mittelwert**: eine einzige Kurve für den Anteil der Befallenen, ohne Zufall, gerechnet so, als gäbe es unendlich viele Betriebe im Verbund
-(hier: dx/dt = R0·x·(1 − x) − x, im Gleichgewicht x* = 1 − 1/R0). Bei **N Betrieben** liegt der wahre **Mittelwert der noch laufenden Epidemien** etwas daneben, ungefähr um **c/N**.
+(hier: dx/dt = R0·x·(1 − x) − x, im Gleichgewicht x* = 1 − 1/R0). Bei **N Betrieben** liegt der wahre **Mittelwert der noch laufenden Epidemien** daneben, bei großem N ungefähr um **c/N**.
 Die Demo zeigt, **wie weit** die Gleichung danebenliegt und auf **welcher Seite**, **wie viel eine Korrektur der Ordnung 1/N davon gutmacht**, wann sie es **schlechter** macht,
 und **was es kostet**, die Lücke in einer Simulation zu sehen. Vehikel sind N erfundene Betriebe im Verbund (befallen oder gesund); es ist keine Aussage über reale Seuchen.
 
@@ -65,8 +65,8 @@ with st.expander("So funktioniert die 1/N-Korrektur", expanded=True):
     st.markdown(
         """
 1. **Die Gleichung** sagt, wo sich der Anteil der Befallenen einpendelt: bei x* = 1 − 1/R0. Sie kennt keinen Zufall und keine endliche Größe.
-2. **Die Wahrheit** ist hier exakt gerechnet: die **quasistationäre Verteilung**, also die Verteilung des Anteils **unter der Bedingung, dass die Epidemie noch läuft** (bei kleinem N stirbt jede
-   Epidemie irgendwann aus; das Aussterben erfasst keine Korrektur). Ihr Mittelwert E[x] liegt bei großem N unter x*, im Mittel um **c/N** mit c = −1/(R0 − 1).
+2. **Die Wahrheit** ist hier exakt gerechnet: die **quasistationäre Verteilung**, also die Verteilung des Anteils **unter der Bedingung, dass die Epidemie noch läuft** (bei endlichem N stirbt die
+   Epidemie irgendwann aus, bei kleinem N schnell; das Aussterben erfasst keine Korrektur). Ihr Mittelwert E[x] liegt bei großem N unter x*, in führender Ordnung um **c/N** mit c = −1/(R0 − 1).
 3. **Die Korrektur** ist x* + c/N (1. Ordnung) bzw. x* + c/N + d/N² (2. Ordnung). **k** misst, wie viel der Lücke sie gutmacht: k = 1 − |E − Näherung| / |E − x*|;
    **k < 0** heißt: schlechter als die Gleichung allein.
 """
@@ -211,11 +211,11 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wo die Demo es zeigt |
 |---|---|---|
 | **Gut durchmischt, eine Dimension** (SIS mit Sprüngen ±1, Raten N·b(x) und N·d(x)) | Die Formel c = F″G/(4F′²) gilt nur für diese Bauart; Netze, Räume und mehrere Gruppen sind hier nicht gerechnet. Der Supermarkt (Warteschlangen mit Wahl von d Spuren) ist **nicht** gezeigt. | – |
-| **Mittelwert bedingt auf Überleben** (quasistationär) | Ein Mittel über alle Läufe mit den Ausgestorbenen als 0 sinkt mit der Zeit; die Korrektur erfasst das Aussterben nicht, und auch der Mittelwert der Überlebenden liegt knapp daneben. | Experiment 1 |
+| **Mittelwert bedingt auf Überleben** (quasistationär) | Ein Mittel über alle Läufe mit den Ausgestorbenen als 0 sinkt mit der Zeit; die Korrektur erfasst das Aussterben nicht, und auch der Mittelwert der Überlebenden liegt daneben (um die Lücke dieser Demo). | Experiment 1 |
 | **Exponentielle Genesung, Rate 1** | Andere Genesungsverteilungen sind nicht untersucht. | – |
-| **N groß genug** | Die Korrektur c/N ist eine Leitordnung für N → ∞. Auf dem festen Raster aus 7 Werten von R0 und 17 Werten von N macht sie es in {fe['zaehlungen']['119']['k1_neg']} von 119 Zellen schlechter als die Gleichung (davon 5, in denen E fast genau auf x* liegt und k nicht lesbar ist), auf allen ganzen N bei N/N* bis {ev.zahl(fe['fein']['k1_neg_max_r'], 2)}. | Experiment 2 |
+| **N groß genug** | Die Korrektur c/N ist eine Leitordnung für N → ∞. Auf dem festen Raster aus 7 Werten von R0 und 17 Werten von N macht sie es in {fe['zaehlungen']['119']['k1_neg']} von 119 Zellen schlechter als die Gleichung (davon 5, in denen E fast genau auf x* liegt und k nicht lesbar ist), auf allen ganzen N dieser sieben R0 bei N/N* bis {ev.zahl(fe['fein']['k1_neg_max_r'], 2)}. | Experiment 2 |
 | **Mehr Terme sind besser** | Die 2. Ordnung ist in {fe['zaehlungen']['119']['k2_neg']} von 119 Zellen schlechter als die Gleichung und braucht nach der Führungsordnung ∝ N⁶ Lauf-Schritte (aus der Formel, nicht simuliert; Experiment 4). | – |
-| **Das Vorzeichen folgt der Krümmung** | Im SIS und bei der kubischen Drift nur für großes N: bei kleinem N liegt der Mittelwert umgekehrt (im SIS bei R0 = 1,5 bis N = 11, bei der kubischen Drift bis N = 5). Bei der konvexen Drift folgt er der Krümmung bei jedem getesteten N von 2 bis 300 (drei Modelle). | Experiment 3 |
+| **Das Vorzeichen folgt der Krümmung** | Im SIS und bei der kubischen Drift nur für großes N: bei kleinem N liegt der Mittelwert umgekehrt (im SIS bei R0 = 1,5 bis N = 11, bei der kubischen Drift bis N = 5). Bei der konvexen Drift folgt er der Krümmung bei jedem getesteten N von 2 bis 300 (zwei Modelle, κ = 1 und 3). | Experiment 3 |
 | **Gemessener Bereich** | R0 von 1,1 bis 10, N bis 1280, nur das SIS mit zwei Kontrollmodellen; R0 nahe 1 und nicht exponentielle Genesung nicht; ein Zufalls-Seed je Simulation. | – |
 """
 )
@@ -238,7 +238,7 @@ Gesucht ist der Mittelwert des Anteils $x = I/N$ **unter der Bedingung, dass die
 | $E[x]$ | Mittelwert des Anteils unter $\nu$ |
 | $c$, $d$, $N^*$ | $c = -1/(R_0-1)$, $d = -R_0(R_0+1)/(R_0-1)^3$, $N^* = d/c = R_0(R_0+1)/(R_0-1)^2$ |
 | $a_0, a_1, a_2$ | $x^*$, $x^* + c/N$, $x^* + c/N + d/N^2$ |
-| $k_j$ | gelöster Anteil der Lücke: $k_j = 1 - |E[x] - a_j| / |E[x] - x^*|$ |
+| $k_j$ | gelöster Anteil der Lücke: $k_j = 1 - \lvert E[x] - a_j\rvert / \lvert E[x] - x^*\rvert$ |
 | $G(x)$ | Summe von Befalls- und Genesungsrate je Betrieb: $G = R_0 x(1-x) + x$ |
 
 **Wahrheit.** $\nu$ ist der linke Eigenvektor von $-Q$ (Generator auf $I = 1..N$, Diagonale $b_I + d_I$, Nebendiagonalen $-b_I$ und $-d_I$) zum kleinsten Eigenwert $\lambda_1$.
@@ -257,7 +257,7 @@ $$\text{Lauf-Schritte insgesamt} = \frac{z^2 \cdot 2 V \tau \Lambda}{g^2}.$$
 $\nu_2/\nu_1 = 1/\sqrt 2$, und $E[x] = (\tfrac12 + \tfrac{1}{\sqrt 2})/(1 + \tfrac{1}{\sqrt 2}) = \sqrt 2 / 2 \approx 0{,}707$, **über** $x^* = 0{,}5$: bei sehr kleinem $N$ liegt der Mittelwert auf der anderen Seite.
 
 **Literatur.** Verfeinerte Mittelfeld-Näherungen mit Korrekturtermen in $1/N$ sind Thema der Literatur zum Mittelfeld-Grenzwert (u. a. Arbeiten von Gast und Van Houdt);
-Autoren, Jahr und Fundstelle sind hier nicht aus der Quelle geprüft: vor Veröffentlichung am Original prüfen. Die Rechnung dieser Demo ist eine eigene Rechnung.
+Autoren, Jahr und Fundstelle sind hier nicht aus der Quelle geprüft. Die Rechnung dieser Demo ist eine eigene Rechnung.
         """
     )
 

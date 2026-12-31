@@ -1,7 +1,7 @@
 """Konstanten: Regler-Grenzen, feste Annahmen, Raster, Schwellen, Farben und Presets.
 
 Rechenaufwand am Regler-Maximum (Live-Regel: höchstens 10 s je Klick auf Streamlit Cloud; gerechnet wird lokal, der Cloud-Faktor 3 bis 5 ist eine Annahme):
-* Exakte Rechnung: dichte Eigenzerlegung der Größe N, O(N³): N = 640 rund 0,13 s, die 15 Rasterwerte bis 640 zusammen rund 0,22 s (Messung in der BAU-Notiz).
+* Exakte Rechnung: dichte Eigenzerlegung der Größe N, O(N³): N = 640 rund 0,13 s, die 15 Rasterwerte bis 640 zusammen rund 0,22 s (lokale Messung).
 * Simulation: höchstens 8·10⁶ Lauf-Schritte insgesamt (SIM_TAUSEND_MAX), gleichmäßigte Kette, ein SplitMix64-Wert je Schritt und Lauf.
 """
 
@@ -73,7 +73,7 @@ PRESET_HELP = {
     "Gleichung daneben (R0 = 2, N = 20)": "R0 = 2, N = 20: 11,3 % von x* Abstand, die Gleichung genügt hier nicht.",
     "Korrektur schlechter (R0 = 1,5, N = 20)": "R0 = 1,5, N = 20: die Korrektur macht es schlechter als die Gleichung (N ist kleiner als das 1,6-Fache von N*).",
     "Gleichung genügt (R0 = 3, N = 40)": "R0 = 3, N = 40: 2,0 % von x*, die Gleichung genügt (auf dem Raster dauerhaft ab N = 20).",
-    "Ohne Effekt (R0 = 10, N = 640)": "R0 = 10, N = 640: 0,02 % von x*, die Korrektur ändert praktisch nichts.",
+    "Ohne Effekt (R0 = 10, N = 640)": "R0 = 10, N = 640: 0,02 % von x*, die Lücke ist winzig; die Korrektur ändert den Wert nur um rund 0,0002.",
     "Genügt nicht (R0 = 1,1, N = 640)": "R0 = 1,1, N = 640: noch 16,2 % von x* Abstand; bei R0 nahe 1 braucht die Gleichung sehr große N.",
     "Zufällig nahe (R0 = 1,2, N = 40)": "R0 = 1,2, N = 40: nur 2,2 % von x*, aber zufällig: dort wechselt die Lücke ihr Vorzeichen.",
     "Sehr kleines N (R0 = 2, N = 2)": "N = 2: der Mittelwert liegt über x*, die Richtung der Lücke ist bei kleinem N umgekehrt.",

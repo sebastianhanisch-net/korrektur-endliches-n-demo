@@ -58,12 +58,12 @@ def test_hilfetexte_zahlen_stimmen_mit_der_rechnung():
     assert round(100 * z(20, 2.0).rel, 1) == 11.3                                                                # Gleichung daneben
     assert z(20, 1.5).k1 < 0 and 20 / Nh.n_stern(1.5) < 1.6                                                      # Korrektur schlechter, „kleiner als das 1,6-Fache von N*“
     assert round(100 * z(40, 3.0).rel, 1) == 2.0 and ev.ab_von(ev.reihe(3.0), ev.genuegt) == 20                  # Gleichung genügt
-    assert round(100 * z(640, 10.0).rel, 2) == 0.02                                                              # Ohne Effekt
+    assert round(100 * z(640, 10.0).rel, 2) == 0.02 and round(abs(Nh.c_koeff(10.0)) / 640, 4) == 0.0002         # Ohne Effekt: Korrektur c/N rund 0,0002
     assert round(100 * z(640, 1.1).rel, 1) == 16.2                                                               # Genügt nicht
     assert round(100 * z(40, 1.2).rel, 1) == 2.2 and z(40, 1.2).luecke > 0 and z(640, 1.2).luecke < 0           # Zufällig nahe: Vorzeichenwechsel
     assert z(2, 2.0).luecke > 0                                                                                  # Sehr kleines N: über x*
     zahlen = {w for t in C.PRESET_HELP.values() for w in re.findall(r"\d+(?:,\d+)?", t)}
-    assert zahlen <= {"2", "80", "20", "11,3", "1,5", "1,6", "3", "40", "2,0", "10", "640", "0,02", "1,1", "16,2", "1,2", "2,2", "1,4", "10", "2,7", "4", "1", "0"}   # keine ungeprüfte Zahl
+    assert zahlen <= {"2", "80", "20", "11,3", "1,5", "1,6", "3", "40", "2,0", "10", "640", "0,02", "1,1", "16,2", "1,2", "2,2", "1,4", "10", "2,7", "4", "1", "0", "0,0002"}   # keine ungeprüfte Zahl
 
 
 def test_kubische_drift_preset_liegt_ueber_x_stern_trotz_negativer_kruemmung():
